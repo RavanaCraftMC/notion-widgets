@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Year Progress</title>
+<style>
+    body { margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; background: transparent; font-family: -apple-system, BlinkMacSystemFont, sans-serif; padding: 20px; box-sizing: border-box; }
+    .container { width: 100%; max-width: 400px; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid #eaeaea; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; color: #333; font-weight: 600; font-size: 0.95rem; }
+    .bar-bg { width: 100%; height: 12px; background: #f0f0f0; border-radius: 6px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, #74ebd5 0%, #9face6 100%); width: 0%; transition: width 1.5s ease-in-out; border-radius: 6px; }
+    .subtext { margin-top: 10px; font-size: 0.75rem; color: #888; text-align: right; }
+</style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <span>Year Progress</span>
+            <span id="pct">0%</span>
+        </div>
+        <div class="bar-bg">
+            <div class="bar-fill" id="fill"></div>
+        </div>
+        <div class="subtext" id="days-left">Calculating...</div>
+    </div>
+    <script>
+        const now = new Date();
+        const start = new Date(now.getFullYear(), 0, 1);
+        const end = new Date(now.getFullYear() + 1, 0, 1);
+        const percent = ((now - start) / (end - start)) * 100;
+        const daysLeft = Math.ceil((end - now) / (1000 * 60 * 60 * 24));
+        
+        document.getElementById('pct').innerText = percent.toFixed(1) + '%';
+        document.getElementById('days-left').innerText = daysLeft + " days remaining";
+        
+        setTimeout(() => {
+            document.getElementById('fill').style.width = percent + '%';
+        }, 200);
+    </script>
+</body>
+</html>
